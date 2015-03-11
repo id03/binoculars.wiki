@@ -68,7 +68,7 @@ Having the config file and all the necessary images in the directory, we can con
 
 where first path is the path to binoculars pythons script, the process means processing of images, config_tutorial.txt is the config file name (full path) and 820-839 are the scan numbers which will be processed (as appaer in the spec file).
 
-screenshot
+![](https://cloud.githubusercontent.com/assets/11394150/6597918/3028fa62-c800-11e4-9e50-99542efc0514.png)
 
 This results in creation of .hdf5 file which is named by the definition in the config. In this case the file is 
 
