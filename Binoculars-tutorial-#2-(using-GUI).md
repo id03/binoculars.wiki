@@ -9,6 +9,8 @@ We open the GUI python script.
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6598184/2532c3a2-c802-11e4-9b96-eb0ea918f1eb.png)
 
+On the left side of the window you see the control panel with all the selection options, on the right you see the plot area. In the control panel there is a selection menu to which you can add your space files.
+
 In **File** we can:
 1. Start **New project**
 2. **Open** existing **project**
@@ -16,7 +18,11 @@ In **File** we can:
 4. **Import space** (hdf5 file)
 5. **Export space** (generates ASCII text file with the values of the current projection)
 
-**Edit** menu is for manipulation with HKL spaces. One can **Merge** and **Subtract** two spaces. _But I'm not sure about that, never used it._
+You can add spaces to a project. This project you can save and load afterwards. The project stores the filenames of the spaces that are selected. They will be loaded the moment a saved project is opened. You can start as many projects as you want, switching between them by selecting the tabs.
+
+**Export space** exports the space with the current settings of the sliders (see below), either to hdf5 or to txt. You can choose which format to export by changing the extension in the filename. In this way you limit a space to a certain range, and you can project the space onto one or more of its axes. *Note: Even if a space is not visualised it still can be exported with the choses settings. For example a three dimensional space cannot be visualised in the plot area but can be exported with the chosen settings on the slider*
+
+**Edit** menu is for manipulation with HKL spaces. One can **Merge** and **Subtract** two spaces. **Merge** combines all spaces selected in the selection window. First you have to enter the filename where you want to store this new space, and afterwards the new space will be added to the space selection menu. *Note: Only spaces that have identical axis labels and resolutions can be merged*. **Subtract** subtracts the space that you open with the dialog that pops up from the spaces that are selected from in the menu. *Note: Only spaces that are identical, spaces that have the identical labels, range, and the identical number of contributions can be subtracted*
 
 So as a first step, we import our CTR space file formed in previous tutorial. Note that it is possible to import more spaces at once.
 
