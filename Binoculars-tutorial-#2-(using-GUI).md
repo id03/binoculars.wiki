@@ -12,6 +12,7 @@ We open the GUI python script.
 On the left side of the window you see the control panel with all the selection options, on the right you see the plot area. In the control panel there is a selection menu to which you can add your space files.
 
 In **File** we can:
+
 1. Start **New project**
 2. **Open** existing **project**
 3. **Save project**
