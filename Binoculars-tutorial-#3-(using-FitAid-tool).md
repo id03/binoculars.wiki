@@ -55,9 +55,23 @@ The next step is to perform the integration of the reflections on each slice. Th
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6642238/785ee02c-c9a3-11e4-946e-ae7fcc1f83a9.png)
 
-The background selection is important and it is a crucial part for obtaining correct structure factors. The intensity values for each pixel in the background region are averaged and then subtracted from each pixel in the ROI. Then the pixels in ROI are added together to obtain the integrated value(_I'm not sure how exactly it is done in this case, Willem, can you please precise it? Thx._). The background pixels without any assigned value are not considered in the background calculation. 
+The background selection is important and it is a crucial part for obtaining correct structure factors. The intensity values for each pixel in the background region are averaged and then subtracted from each pixel in the ROI. Then the pixels in ROI are added together to obtain the integrated value(_I'm not sure how exactly it is done in this case, Willem, can you please clarify this? Thx._). If the ROI pixels don't have any value assigned, they are interpolated. The background pixels without any assigned value are not considered in the background calculation. It is also a good idea to check for few L values if the reflections are within the ROI and don't spill to the background.
 
+Now we can start the integration process. Press the **int all** (fits all the rods which are selected by ticking the box on the left of the scan name), **int rod** (fits only the selected rod highlited in blue) or **int slice** (fits only one slice which is displayed in **Integrate tab**. In this case, the **int all** was pressed. 
 
+![](https://cloud.githubusercontent.com/assets/11394150/6642698/f46e8ae8-c9a6-11e4-86df-0258d74fba61.png)
+
+When the slider is moved, the resulting interpolation is shown alongside the original slice in the **Integrate tab**.
+
+![](https://cloud.githubusercontent.com/assets/11394150/6642741/60f52046-c9a7-11e4-82af-95edba6d18d9.png)
+
+The last step is to plot the resulting structure factors. This is done in the **plot tab**.
+
+![](https://cloud.githubusercontent.com/assets/11394150/6643589/a5bb8ca0-c9ad-11e4-9a15-6eb914e1753b.png).
+
+There are many counters to be plotted (_maybe we can have some more explanation what they are_) and most of them are related to the fitting parameters. The most important ones are **sf** (structure factor after interpolation), **nisf** (structure factor before interpolation), **fitsf** (structure factor from fit) and **I** (intensity). For the **sf** value, the two scans are almost identical beside the low L values. There for the stationary scan (scan_820-820) the values are mainly affected by the incorrect interpolation. The rocking scans sample the reciprocal space much better at low L and the structure factor there is more reliable. This is best seen when the slices for these two scans are compared at low L values. Also **nisf** and **fitsf** are overlapping with the **sf** values which is a good check for the accuracy of the integration. If those three values are wildly different, one needs to do careful analysis of the slices to understand where is the problem.
+
+The *.fit file is saved automatically after each change so there is no need to save it (and there is therefore no save item in **File** menu.
 
 
     
