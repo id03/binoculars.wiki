@@ -71,7 +71,9 @@ The last step is to plot the resulting structure factors. This is done in the **
 
 There are many counters to be plotted (_maybe we can have some more explanation what they are_) and most of them are related to the fitting parameters. The most important ones are **sf** (structure factor after interpolation), **nisf** (structure factor before interpolation), **fitsf** (structure factor from fit) and **I** (intensity). For the **sf** value, the two scans are almost identical beside the low L values. There for the stationary scan (scan_820-820) the values are mainly affected by the incorrect interpolation. The rocking scans sample the reciprocal space much better at low L and the structure factor there is more reliable. This is best seen when the slices for these two scans are compared at low L values. Also **nisf** and **fitsf** are overlapping with the **sf** values which is a good check for the accuracy of the integration. If those three values are wildly different, one needs to do careful analysis of the slices to understand where is the problem.
 
-The *.fit file is saved automatically after each change so there is no need to save it (and there is therefore no save item in **File** menu.
+The structure factors can be exported with the **export curve** button to a simple, two column, ASCII file.
+
+The \*.fit file is saved automatically after each change so there is no need to save it (and there is therefore no save item in **File** menu.
 
 
     
