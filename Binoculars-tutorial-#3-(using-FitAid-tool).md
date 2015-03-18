@@ -13,9 +13,7 @@ In the file menu, there is:
 
 1. **New project** - make new project
 2. **Open project** - open existing project
-3. **Import space** - imports proccessed reciprocal space maps. This only works for a HKL projection so far. _Is that correct?_
-
-
+3. **Import space** - imports proccessed reciprocal space maps. This only works for three dimensional spaces so far.
 
 The next step is to make a new project,
 
@@ -55,7 +53,13 @@ The next step is to perform the integration of the reflections on each slice. Th
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6642238/785ee02c-c9a3-11e4-946e-ae7fcc1f83a9.png)
 
-The background selection is important and it is a crucial part for obtaining correct structure factors. The intensity values for each pixel in the background region are averaged and then subtracted from each pixel in the ROI. Then the pixels in ROI are added together to obtain the integrated value(_I'm not sure how exactly it is done in this case, Willem, can you please clarify this? Thx._). If the ROI pixels don't have any value assigned, they are interpolated. The background pixels without any assigned value are not considered in the background calculation. It is also a good idea to check for few L values if the reflections are within the ROI and don't spill to the background.
+The background selection is important and it is a crucial part for obtaining correct structure factors. Three values are calculated for estabishing the structure factors. 
+
+1. With **sf** (structure factor) all voxels that have no value are interpolated with a [scipy interpolate function](http://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.interpolate.griddata.html). Then, the sum is taken over all the values in the area indicated by the ROI. The background is calculated by taking the sum of all the values of selected background regions, corrected by the number of voxels.  sf = sqrt(roi - #roi / #bkg * bkg)
+2. for **nisf** the same calculation is performed as the **sf** except that it omits the interpolation of the empty voxels.
+3. **fitsf** is the same calculation as with sf except that instead of the raw data, the result from the fit is used to do the calculation. It is numericaly integrating the result of the fit and substracting the background as selected by the ROI and the background regions.
+
+It is also a good idea to check for few L values if the reflections are within the ROI and don't spill to the background.
 
 Now we can start the integration process. Press the **int all** (fits all the rods which are selected by ticking the box on the left of the scan name), **int rod** (fits only the selected rod highlited in blue) or **int slice** (fits only one slice which is displayed in **Integrate tab**. In this case, the **int all** was pressed. 
 
@@ -69,7 +73,16 @@ The last step is to plot the resulting structure factors. This is done in the **
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6643589/a5bb8ca0-c9ad-11e4-9a15-6eb914e1753b.png).
 
-There are many counters to be plotted (_maybe we can have some more explanation what they are_) and most of them are related to the fitting parameters. The most important ones are **sf** (structure factor after interpolation), **nisf** (structure factor before interpolation), **fitsf** (structure factor from fit) and **I** (intensity). For the **sf** value, the two scans are almost identical beside the low L values. There for the stationary scan (scan_820-820) the values are mainly affected by the incorrect interpolation. The rocking scans sample the reciprocal space much better at low L and the structure factor there is more reliable. This is best seen when the slices for these two scans are compared at low L values. Also **nisf** and **fitsf** are overlapping with the **sf** values which is a good check for the accuracy of the integration. If those three values are wildly different, one needs to do careful analysis of the slices to understand where is the problem.
+There are many counters to be plotted and most of them are related to the fitting parameters. The most important ones are **sf** (structure factor after interpolation), **nisf** (structure factor before interpolation), **fitsf** (structure factor from fit) and **I** (intensity). For the **sf** value, the two scans are almost identical beside the low L values. There for the stationary scan (scan_820-820) the values are mainly affected by the incorrect interpolation. The rocking scans sample the reciprocal space much better at low L and the structure factor there is more reliable. This is best seen when the slices for these two scans are compared at low L values. Also **nisf** and **fitsf** are overlapping with the **sf** values which is a good check for the accuracy of the integration. If those three values are wildly different, one needs to do careful analysis of the slices to understand where is the problem.
+
+The counters related to the fit are:
+
+1. **loc** the number behind **loc** represents the coordinate number. This is the location of the peak of the fit.
+2. **guessloc** is the value that is calculated from the results of the fit. It is a polynomial fit of degree two weighed by the variance of the fit of the **loc** values. **guessloc** is used as input for a new round of fitting. This is also the value used by the peaktracker in the integration widget. **guessloc** can be modified by clicking on the peak in the integration widget.
+3. **gamma** are the related to the width of the peak
+4. **slope** is the slope for a linear background with **offset** as offset.
+5. **th** is the angle of the two axes if the polar lorentzian fit function used.
+6. all the **var** counters represent the variance of the corresponding fit parameters as calculated from the covariance returned by the [fitting algorithm](http://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.leastsq.html).
 
 The structure factors can be exported with the **export curve** button to a simple, two column, ASCII file.
 

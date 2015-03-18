@@ -16,7 +16,7 @@ In **File** we can:
 1. Start **New project**
 2. **Open** existing **project**
 3. **Save project**
-4. **Import space** (hdf5 file)
+4. **Import space** 
 5. **Export space** 
 
 You can add spaces to a project. This project you can save and load afterwards. The project stores the filenames of the spaces that are selected. They will be loaded the moment a saved project is opened. You can start as many projects as you want, switching between them by selecting the tabs.
@@ -31,14 +31,14 @@ As a first step, we import our CTR space file formed in previous tutorial. Note 
 
 The most important parameters for data visualisation are:
 * projection along axis - this will choose the axis (axes) along which the space will be projected.
-* range sliders. With these sliders you can select the range pf the spaces that you want displayed. You can slect the range either by moving the bars on the slider ot by entering a coordinate in the edit line next to the sliders. The range applies to all spaces that are selected.*Note: You cannot simultaneously display spaces with different labels or dimensions, you can display spaces with different resolutions.*
+* range sliders. With these sliders you can select the range of the spaces that you want displayed. You can select the range either by moving the bars on the slider or by entering a coordinate in the edit line next to the sliders. The range applies to all spaces that are selected. *Note: You cannot simultaneously display spaces with different labels or dimensions, you can display spaces with different resolutions.*
 * The **all** button resets the range sliders to the extreme values.
 * The slider above the selection menu is for rescaling the color scale
 * **log** tick changes the colorscale, or the y axis from lin to log. 
 * **Same intensity range** tick forces the same colorscale to all ploted spaces.
 * With the **stack** and **grid** radio buttons you can decide if multiple one-dimensional curves should be plotted in the same or in different graphs. 
 
-As loaded, the reciprocal space is projected on the HK plane (through L axis) and all the L values corresponding to each HK are averaged. In other words, the space is averaged along L axis.
+As loaded, the reciprocal space is projected on the HK plane (through L axis) and all the L values corresponding to each HK are summed. In other words, the space is projected along L axis.
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6598619/2c152c8e-c805-11e4-853f-d2dfdbbeb198.png)
 
