@@ -1,6 +1,8 @@
-This is tutorial for BINoculars. The dataset is a scan along L direction (parallel to the surface normal) complemented with rocking scans at various L values. The advantage is that there is no need to treat the two different types of scans separetly, but rather we treat all the images at the same time.
+Welcome to the first part of tutorial for BINoculars! 
 
-First step is to calculate an HKL map from diffraction images. For that we need to set up a config file for the particular backend we are going to use. In this tutorial, we use ID03/EH2 backend which is particular for EH2 hutch of ID03 beamline at ESRF. Each experimental setup should have it's own backend which is essential for pixel to HKL map conversion.
+The dataset, which is used as and example for this and following tutorials, is a scan along L direction (parallel to the surface normal) complemented with rocking scans at various L values. The advantage is that there is no need to treat the two different types of scans separately, but rather we treat all the images at the same time. The dataset and all the necessary files are in... For more information, see Roobol et al...., [Drnec et al., J. Appl. Cryst., 47 (2014), 365-377](http://scripts.iucr.org/cgi-bin/paper?S1600576713032342). 
+
+First step is to calculate an HKL map from diffraction images. For that, we need to set up a config file for the particular backend we are going to use. In this tutorial, we use ID03/EH2 backend which is particular for EH2 hutch of ID03 beamline at ESRF. Each experimental setup should have it's own backend, which essentially convert each pixel to HKL map.
 
 Config File (config_tutorial.txt):
 
@@ -62,19 +64,16 @@ Config File (config_tutorial.txt):
     resolution = 0.002, 0.002, 0.02 # Resolution in HKL space. You can also give 1 number for all dimensions
 
 
-Having the config file and all the necessary images in the directory, we can converty the image pixels into the voxels in reciprocal space (binning procedure):
+Having the config file and all the necessary images in the directory specified in the config, we can convert all the image pixels into the voxels in reciprocal space (binning procedure):
 
-    python /data/id03/inhouse/binoculars/binoculars.py process /users/drnec/binoculars_tutorial/config_tutorial.txt 820-839
+    python /.../binoculars/binoculars.py process /.../binoculars_tutorial/config_tutorial.txt 820-839
 
-where first path is the path to binoculars pythons script, the process means processing of images, config_tutorial.txt is the config file name (full path) and 820-839 are the scan numbers which will be processed (as appaer in the spec file).
+, where the first path is the path to binoculars pythons script, the process means processing of the images, config_tutorial.txt is the config file name (full path) and 820-839 are the scan numbers which will be processed (as appear in the spec file).
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6597918/3028fa62-c800-11e4-9e50-99542efc0514.png)
 
-This results in creation of .hdf5 file which is named by the definition in the config. In this case the file is 
+This results in creation of .hdf5 file, which is named as defined in the config. In this case, the file name is 
 
 **/users/drnec/binoculars_tutorial/scan_820-839.hdf5**
 
-This file can be then used in graphical interface or for structure factor determination.
-
-
-
+This file can be then used in graphical interface (guy.py) or for structure factor determination (fitaid.py).
