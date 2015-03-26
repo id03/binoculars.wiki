@@ -1,9 +1,10 @@
-The third part of the turorial shows the use of FitAid tool to correctly obtain structure factors in standard Surface X-ray Diffraction (SXRD) experiment. In this procedure we integrate the intensities in HK plane at different L's along the diffraction rod. The scientific basis of the procedure is described in detail in Drnec et al., _Journal of Applied Crystalography_... 
-We take a rod reconstructed in the first part of the tutorial as an example. The only difference is that we processed reciprocal space maps for stationary scan (scan_820-820.hdf5) and for a set of rocking scans (scan_821-839.hdf5) separetely, in order to show how to work with multiple scans at once.
+The third part of the turorial shows the use of FitAid tool to correctly obtain structure factors in standard Surface X-ray Diffraction (SXRD) experiment. In this procedure we integrate the intensities in HK plane at different L's along the diffraction rod. The scientific basis of the procedure is described in detail in [Drnec et al., J. Appl. Cryst., 47 (2014), 365-377](http://scripts.iucr.org/cgi-bin/paper?S1600576713032342).
+
+We take a rod reconstructed in the [first part of the tutorial ](https://github.com/id03/binoculars/wiki/Binoculars-tutorial-%231-%28process-images%29) as an example. The only difference is that we processed reciprocal space maps for stationary scan (scan_820-820.hdf5) and for a set of rocking scans (scan_821-839.hdf5) separately, in order to show how to work with multiple scans at once.
 
 The first step is to open the FitAid tool.
     
-    python /data/id03/inhouse/binoculars/fitaid.py
+    python /.../binoculars/fitaid.py
 
 Only a blank window with **File** menu item is visible.
 
@@ -13,7 +14,7 @@ In the file menu, there is:
 
 1. **New project** - make new project
 2. **Open project** - open existing project
-3. **Import space** - imports proccessed reciprocal space maps. This only works for three dimensional spaces so far.
+3. **Import space** - imports processed reciprocal space maps. This only works for three dimensional spaces so far.
 
 The next step is to make a new project,
 
@@ -27,7 +28,7 @@ In order to visualize properly the projections in HK plane at different L's, we 
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6640663/2ab95d52-c999-11e4-9c65-09931242fb55.png)
 
-The resolution, **res**, parameter is very important and gives the range of L values which will be averaged during the HK projection calculations. Smaller value will give better L resolution in the final integrated curve, but there is a danger that some of the HK voxels will not have any intensity assigned and needs to be interpolated. This due to the fact that the resolution of the original scan might not have been sufficient and not every voxel in reciprocal space map has assigned some value (more in Drnec _et al._). An easy fix is to increase the **res** parameter or rely on the interpolation. If the **res** parameter is below the smallest voxel size in the reciprocal space map, the HK projections are not shown and error is output in the console.
+The resolution, **res**, parameter is very important and gives the range of L values which will be averaged during the HK projection calculations. Smaller value will give better L resolution in the final integrated curve, but there is a danger that some of the HK voxels will not have any intensity assigned and needs to be interpolated. This due to the fact that the resolution of the original scan might not have been sufficient and not every voxel in reciprocal space map has assigned some value (more in [Drnec et al., J. Appl. Cryst., 47 (2014), 365-377](http://scripts.iucr.org/cgi-bin/paper?S1600576713032342)). An easy fix is to increase the **res** parameter or rely on the interpolation. If the **res** parameter is below the smallest voxel size in the reciprocal space map, the HK projections are not shown and error is output in the console.
 
 If we are properly set, the HK projection (slice) at the lowest L is shown in the Fit tab. By sliding the slider below the window with the file names, we can go through the slices at different L values. The HK projection at L=1.72 is shown in the following image. The diffraction rod (reflection) is clearly visible at H = 0 and K = -1.
 
@@ -39,7 +40,7 @@ The structure factor for each L can be determined by integrating the intensity o
 2. By interpolating the slice in the selected ROI and then integrating within the ROI with proper background subtraction (**Integrate tab**).
 3. By integrating within the selected ROI without the interpolation (**Integrate tab**).
 
-Usualy the first step is to try to fit the data with the selected function. If this step is omited, then the peak tracker, which depends on the center of the reflection determined by the fits, is not going to work. To fit the data, we simply press the **fit all** (fits all the rods which are selected by ticking the box on the left of the scan name), **fit rod** (fits only the selected rod highlited in blue) or **fit slice** (fits only one slice which is displayed in **Fit tab**. In this case, the **fit all** was pressed.
+Usually, the first step is to try to fit the data with the selected function. If this step is omitted, then the peak tracker, which depends on the center of the reflection determined by the fits, is not going to work. To fit the data, we simply press the **fit all** (fits all the rods which are selected by ticking the box on the left of the scan name), **fit rod** (fits only the selected rod highlited in blue) or **fit slice** (fits only one slice which is displayed in **Fit tab**. In this case, the **fit all** was pressed.
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6641722/e8aba1ca-c99f-11e4-83cf-fb3f85615589.png)
 
@@ -47,21 +48,21 @@ When the slider is moved, the resulting fit is shown alongside the original slic
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6641789/4d31ac20-c9a0-11e4-9187-9e5d49fa1060.png)
 
-Please note that in the scan_821-839 some of the slices are blank. This is due to the fact that the reflections were not measured in those parts of the rod.
+*Note: in the scan_821-839 some of the slices are blank. This is due to the fact that the reflections were not measured in those parts of the rod.*
 
-The next step is to perform the integration of the reflections on each slice. This is done in the **Integrate tab**. Here we can primarily choose the Region of Interest (ROI) for integration. This is done by changing the values in the **roi size** boxes. Left is vertical, right is horizontal. The background can be selected in the  **background round roi** boxes. When the **peak tracker** tick box is selected the centre of the ROI is taken form the fits obtained in previous step. However, sometimes the fit fails and the peaktracking is not working. In this case the center of the ROI is selected by unticking the **peak tracker** tick box and clicking on the slice where the center of the ROI should be. Selecting the center in one slice selects the same center for all other slices within the same rod. Different rods can have different ROI centers.
+The next step is to perform the integration of the reflections on each slice. This is done in the **Integrate tab**. Here we can primarily choose the Region of Interest (ROI) for integration. This is done by changing the values in the **roi size** boxes. Left is vertical, right is horizontal. The background can be selected in the  **background round roi** boxes. When the **peak tracker** tick box is selected, the center of the ROI is taken form the fits obtained in previous step. However, sometimes the fit fails and the peak tracking is not working correctly. In this case the center of the ROI is selected by unticking the **peak tracker** tick box and clicking on the slice in the position of desired center of the ROI. Selecting the center in one slice selects the same center for all other slices within the same rod. Different rods can have different ROI centers.
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6642238/785ee02c-c9a3-11e4-946e-ae7fcc1f83a9.png)
 
-The background selection is important and it is a crucial part for obtaining correct structure factors. Three values are calculated for estabishing the structure factors. 
+The background selection is important and it is a crucial part for obtaining correct structure factors. Three values are calculated for establishing the structure factors. 
 
-1. With **sf** (structure factor) all voxels that have no value are interpolated with a [scipy interpolate function](http://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.interpolate.griddata.html). Then, the sum is taken over all the values in the area indicated by the ROI. The background is calculated by taking the sum of all the values of selected background regions, corrected by the number of voxels.  sf = sqrt(roi - #roi / #bkg * bkg)
-2. for **nisf** the same calculation is performed as the **sf** except that it omits the interpolation of the empty voxels.
-3. **fitsf** is the same calculation as with sf except that instead of the raw data, the result from the fit is used to do the calculation. It is numericaly integrating the result of the fit and substracting the background as selected by the ROI and the background regions.
+1. **sf** (structure factor): all voxels with no value are interpolated with a [scipy interpolate function](http://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.interpolate.griddata.html). Then, the sum is taken over all the values in the area indicated by the ROI. The background is calculated by taking the sum of all the values of selected background regions, corrected by the number of voxels.  sf = sqrt(roi - #roi / #bkg * bkg)
+2. **nisf** (no interpolation structure factor: the same calculation is performed as the **sf** except that it omits the interpolation of the empty voxels.
+3. **fitsf**: is the same calculation as with sf except that instead of the raw data, the result from the fit is used to do the calculation. It is numerically integrating the result of the fit and subtracting the background as selected by the ROI and the background regions.
 
 It is also a good idea to check for few L values if the reflections are within the ROI and don't spill to the background.
 
-Now we can start the integration process. Press the **int all** (fits all the rods which are selected by ticking the box on the left of the scan name), **int rod** (fits only the selected rod highlited in blue) or **int slice** (fits only one slice which is displayed in **Integrate tab**. In this case, the **int all** was pressed. 
+Now we can start the integration process. Press the **int all** (fits all the rods which are selected by ticking the box on the left of the scan name), **int rod** (fits only the selected rod highlighted in blue) or **int slice** (fits only one slice which is displayed in **Integrate tab**. In this case, the **int all** was pressed. 
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6642698/f46e8ae8-c9a6-11e4-86df-0258d74fba61.png)
 
@@ -73,7 +74,7 @@ The last step is to plot the resulting structure factors. This is done in the **
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6643589/a5bb8ca0-c9ad-11e4-9a15-6eb914e1753b.png).
 
-There are many counters to be plotted and most of them are related to the fitting parameters. The most important ones are **sf** (structure factor after interpolation), **nisf** (structure factor before interpolation), **fitsf** (structure factor from fit) and **I** (intensity). For the **sf** value, the two scans are almost identical beside the low L values. There for the stationary scan (scan_820-820) the values are mainly affected by the incorrect interpolation. The rocking scans sample the reciprocal space much better at low L and the structure factor there is more reliable. This is best seen when the slices for these two scans are compared at low L values. Also **nisf** and **fitsf** are overlapping with the **sf** values which is a good check for the accuracy of the integration. If those three values are wildly different, one needs to do careful analysis of the slices to understand where is the problem.
+There are many counters to be plotted and most of them are related to the fitting parameters. The most important ones are **sf** (structure factor after interpolation), **nisf** (structure factor before interpolation), **fitsf** (structure factor from fit) and **I** (intensity). For the **sf** value, the two scans are almost identical beside the low L values. For the stationary scan (scan_820-820), the low L values are mainly affected by the incorrect interpolation and are quite off. For the rocking scans, the reciprocal space is much better sampled at low L and the structure factor there is more reliable. This is best seen when the slices for these two scans are compared at low L values. Also **nisf** and **fitsf** are overlapping with the **sf** values which is a good check for the accuracy of the integration. If those three values are wildly different, one needs to do careful analysis of the slices to understand where is the problem.
 
 The counters related to the fit are:
 
@@ -86,7 +87,7 @@ The counters related to the fit are:
 
 The structure factors can be exported with the **export curve** button to a simple, two column, ASCII file.
 
-The \*.fit file is saved automatically after each change so there is no need to save it (and there is therefore no save item in **File** menu.
+The \*.fit file is saved automatically after each change so there is no need to save it (and there is therefore no save item in **File** menu).
 
 
     
