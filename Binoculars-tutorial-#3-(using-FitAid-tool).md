@@ -4,7 +4,7 @@ We take a rod reconstructed in the [first part of the tutorial ](https://github.
 
 The first step is to open the FitAid tool.
     
-    python /.../binoculars/fitaid.py
+    python fitaid.py
 
 Only a blank window with **File** menu item is visible.
 
@@ -44,7 +44,7 @@ Usually, the first step is to try to fit the data with the selected function. If
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6641722/e8aba1ca-c99f-11e4-83cf-fb3f85615589.png)
 
-When the slider is moved, the resulting fit is shown alongside the original slice. (_can we fix this that it actually refereshes automatically without moving the slider?_
+When the slider is moved, the resulting fit is shown alongside the original slice. 
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6641789/4d31ac20-c9a0-11e4-9187-9e5d49fa1060.png)
 

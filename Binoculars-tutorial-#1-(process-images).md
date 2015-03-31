@@ -11,7 +11,7 @@ Config File (config_tutorial.txt):
     ### the DISPATCHER is responsible for job management
     [dispatcher]
     type = local # run locally
-    ncores = 4 # optionally, specify number of cores (autodetect by default)
+    #ncores = 4 # optionally, specify number of cores (autodetect by default)
 
     # To use the OAR cluster at ESRF:
 
@@ -22,7 +22,7 @@ Config File (config_tutorial.txt):
 
     # Specificy destination file using scan numbers. The {first}-{last} part of the file name will be replaced by the actual scan numbers
 
-    destination = /users/drnec/binoculars_tutorial/maps/scan_{first}-{last}.hdf5 
+    destination = ./examples/dataset/maps/scan_{first}-{last}.hdf5 
     overwrite = true
 
     # or, by default: numbered files in the form output_###.hdf5:
@@ -36,12 +36,12 @@ Config File (config_tutorial.txt):
 
     ### Select the spec file where the analyzed scan belongs to
 
-    specfile = /users/drnec/binoculars_tutorial/sixc_tutorial.spec
+    specfile = ./examples/dataset/sixc_tutorial.spec
 
     ### Select the image folder. {rUCCD[0]} (reverse UCCD list) value is the string of last directory in the UCCD tag in the spec file. The UCCD is the path to the image folder. For example: 
     #UCCD = /users/drnec/binoculars_tutorial/images/img_#n_#p_#r14567.edf and {rUCCD[0]}=images
 
-    imagefolder = /users/drnec/binoculars_tutorial/{rUCCD[0]}/  # this will be replaced by /users/drnec/binoculars_tutorial/images/
+    imagefolder = ./examples/dataset/{rUCCD[0]}/  # this will be replaced by ./examples/dataset/images/
 
 
     ## approximate number of images per job, only useful when running on the oar cluster
@@ -63,17 +63,16 @@ Config File (config_tutorial.txt):
     type = id03:hklprojection # refers to HKLProjection in BINoculars/backends/id03.py
     resolution = 0.002, 0.002, 0.02 # Resolution in HKL space. You can also give 1 number for all dimensions
 
+Having the config file and all the necessary images in the directory specified in the config, we can convert all the image pixels into the voxels in reciprocal space (binning procedure). To make the example work set the binoculars folder as the current working directory:
 
-Having the config file and all the necessary images in the directory specified in the config, we can convert all the image pixels into the voxels in reciprocal space (binning procedure):
+    python binoculars.py process ./examples/dataset/config_tutorial.txt 820-839
 
-    python /.../binoculars/binoculars.py process /.../binoculars_tutorial/config_tutorial.txt 820-839
-
-, where the first path is the path to binoculars pythons script, the process means processing of the images, config_tutorial.txt is the config file name (full path) and 820-839 are the scan numbers which will be processed (as appear in the spec file).
+, where the first path is the path to binoculars pythons script, the process means processing of the images, config_tutorial.txt is the path to the config file name and 820-839 are the scan numbers which will be processed (as appear in the spec file).
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6597918/3028fa62-c800-11e4-9e50-99542efc0514.png)
 
 This results in creation of .hdf5 file, which is named as defined in the config. In this case, the file name is 
 
-**/users/drnec/binoculars_tutorial/scan_820-839.hdf5**
+**./examples/dataset/maps/scan_820-839.hdf5**
 
-This file can be then used in graphical interface (guy.py) or for structure factor determination (fitaid.py).
+This file can be then used in graphical interface (gui.py) or for structure factor determination (fitaid.py).

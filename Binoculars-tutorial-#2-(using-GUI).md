@@ -4,9 +4,9 @@ This tutorial has two parts. In the first part we will continue with the dataset
 
 ### First Part
 
-To start, we open the GUI python script.
+To start, we open the GUI python script (make sure the bincoulars folder is your current working directory).
 
-    python /data/id03/inhouse/binoculars/gui.py
+    python gui.py
 
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6598184/2532c3a2-c802-11e4-9b96-eb0ea918f1eb.png)
