@@ -54,8 +54,8 @@ If we, for example, select two projection axes as H and K, the result will be an
 
 If needed, one can open as many spaces as wanted and visualize them together. 
 
-![](https://cloud.githubusercontent.com/assets/11394150/6599682/78abc16a-c80b-11e4-9ebe-d725af51a726.png)
-![](https://cloud.githubusercontent.com/assets/11394150/6599688/7c164f28-c80b-11e4-906e-64e2d80e5ae6.png)
+![](https://cloud.githubusercontent.com/assets/11394150/6959253/0f4ad54a-d917-11e4-8c1f-23abed76d6db.png)
+![](https://cloud.githubusercontent.com/assets/11394150/6959258/1486451c-d917-11e4-8365-9c133002360a.png)
 
 We save the project in **File** -> **Save project**
 
