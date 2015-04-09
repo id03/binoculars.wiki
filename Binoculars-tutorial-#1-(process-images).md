@@ -2,6 +2,8 @@ Welcome to the first part of tutorial for BINoculars!
 
 The dataset, which is used as and example for this and following tutorials, is a scan along L direction (parallel to the surface normal) complemented with rocking scans at various L values. The advantage is that there is no need to treat the two different types of scans separately, but rather we treat all the images at the same time. The dataset and all the necessary files are in... For more information, see Roobol et al...., [Drnec et al., J. Appl. Cryst., 47 (2014), 365-377](http://scripts.iucr.org/cgi-bin/paper?S1600576713032342). 
 
+The example dataset used in the three tutorial can be found [here](https://github.com/id03/BINoculars-binaries)
+
 First step is to calculate an HKL map from diffraction images. For that, we need to set up a config file for the particular backend we are going to use. In this tutorial, we use ID03/EH2 backend which is particular for EH2 hutch of ID03 beamline at ESRF. Each experimental setup should have it's own backend, which essentially convert each pixel to HKL map.
 
 Config File (config_tutorial.txt):

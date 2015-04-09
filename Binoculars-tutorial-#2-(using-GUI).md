@@ -2,6 +2,8 @@ The second part of the tutorial is devoted to the following example: how to use 
 
 This tutorial has two parts. In the first part we will continue with the dataset made in [Tutorial #1](https://github.com/id03/binoculars/wiki/Binoculars-tutorial-%231-%28process-images%29). In the second part, we will visualize in-plane reciprocal space map (kind of 'LEED image' obtained by x-ray diffraction).
 
+The example dataset used in the three tutorial can be found [here](https://github.com/id03/BINoculars-binaries)
+
 ### First Part
 
 To start, we open the GUI python script (make sure the bincoulars folder is your current working directory).

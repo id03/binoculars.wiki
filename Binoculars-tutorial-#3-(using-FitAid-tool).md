@@ -1,5 +1,7 @@
 The third part of the turorial shows the use of FitAid tool to correctly obtain structure factors in standard Surface X-ray Diffraction (SXRD) experiment. In this procedure we integrate the intensities in HK plane at different L's along the diffraction rod. The scientific basis of the procedure is described in detail in [Drnec et al., J. Appl. Cryst., 47 (2014), 365-377](http://scripts.iucr.org/cgi-bin/paper?S1600576713032342).
 
+The example dataset used in the three tutorial can be found [here](https://github.com/id03/BINoculars-binaries)
+
 We take a rod reconstructed in the [first part of the tutorial ](https://github.com/id03/binoculars/wiki/Binoculars-tutorial-%231-%28process-images%29) as an example. The only difference is that we processed reciprocal space maps for stationary scan (scan_820-820.hdf5) and for a set of rocking scans (scan_821-839.hdf5) separately, in order to show how to work with multiple scans at once.
 
 The first step is to open the FitAid tool.
