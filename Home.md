@@ -6,3 +6,6 @@
 3. [[Using FitAid tool|Binoculars tutorial #3 (using FitAid tool)]]
 
 The example dataset used in the three tutorial can be found [here](https://github.com/id03/BINoculars-binaries)
+
+Problems running the script? Have a look at [[troubleshooting|Troubleshooting]].
+
