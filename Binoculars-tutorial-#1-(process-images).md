@@ -67,7 +67,7 @@ Config File (config_tutorial.txt):
 
 Having the config file and all the necessary images in the directory specified in the config, we can convert all the image pixels into the voxels in reciprocal space (binning procedure). To make the example work set the binoculars folder as the current working directory:
 
-    python binoculars.py process ./examples/dataset/config_tutorial.txt 820-839
+    python binoculars process ./examples/dataset/config_tutorial.txt 820-839
 
 , where the first path is the path to binoculars pythons script, the process means processing of the images, config_tutorial.txt is the path to the config file name and 820-839 are the scan numbers which will be processed (as appear in the spec file).
 

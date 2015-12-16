@@ -4,9 +4,9 @@ The example dataset used in the three tutorial can be found [here](https://githu
 
 We take a rod reconstructed in the [first part of the tutorial ](https://github.com/id03/binoculars/wiki/Binoculars-tutorial-%231-%28process-images%29) as an example. The only difference is that we processed reciprocal space maps for stationary scan (scan_820-820.hdf5) and for a set of rocking scans (scan_821-839.hdf5) separately, in order to show how to work with multiple scans at once.
 
-The first step is to open the FitAid tool.
+The first step is to open the FitAid tool. It can be found in the scripts folder.
     
-    python fitaid.py
+    binoculars-fitaid.py
 
 Only a blank window with **File** menu item is visible.
 

@@ -6,9 +6,9 @@ The example dataset used in the three tutorial can be found [here](https://githu
 
 ### First Part
 
-To start, we open the GUI python script (make sure the bincoulars folder is your current working directory).
+To start, we open the GUI python script. It can be found in the scripts folder (if not installed on your computer).
 
-    python gui.py
+    binoculars-gui.py
 
 
 ![](https://cloud.githubusercontent.com/assets/11394150/6598184/2532c3a2-c802-11e4-9b96-eb0ea918f1eb.png)

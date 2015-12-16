@@ -5,13 +5,15 @@ Problems you can encounter when running the script. Is your error not in the lis
 ###### MemoryError
 The computer cannot handle the size of the space object. Either there is something wrong in calculating the projections, or the resolution is to big. Evaluate with rerunning the script at a larger bin size.
 ###### ValueError: Monitor is zero, this results in empty output.
-For some reason the value of the monitor measured in either of the two htuches indicates zero. In all likelyhood you forgot to open the shutter. This means there will be not data in the images. Remove the scan from your selection. You can check the images manually by opening the scanviewer.
+For some reason the value of the monitor measured in either of the two hutches indicates zero. In all likelyhood you forgot to open the shutter. This means there will be not data in the images. Remove the scan from your selection. You can check the images manually by opening the scanviewer.
 ###### IOError: Error importing configuration file. filename ... does not exist.
 The filename you specfied does not exist, check if the filename is correct.
 ###### BINoculars.errors.BackendError
 Something went wrong in the backend. Either there is a wrong specfication in the configuration file, the input data contains bugs or there is a bug in the code. They frequency of problems is usually in that order. Try to use the information in the error to pinpoint the error.
 ###### errors.ConfigError
-A specification in the configuration file went awry. Either the script can't parse the option you sent in the configuration file, or that option clashes with the variouse other scripts. Like an an invalid range for the masks. First check if the setting can be parses properly. Second, check if the value makes sense.
+A specification in the configuration file went awry. Either the script can't parse the option you set in the configuration file, or that option clashes with the variouse other scripts. Like an an invalid range for the masks. First check if the setting can be parses properly. Second, check if the value makes sense.
+###### No output file
+The file explorer on nice can be slow and missing the new files. Check in the terminal of the files are not there, or byt opeing the in the gui.
 
 #### Interpreting a mesh
 Common problems when with features in the mesh.
